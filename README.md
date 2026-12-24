@@ -8,7 +8,7 @@
 ## Local 
 
 ### Project setup
-Use Node.js 22.13+ (22.x) or 24.x.
+Use Node.js 24.12.0 or later.
 
 ```
 npm ci
