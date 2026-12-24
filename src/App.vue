@@ -18,9 +18,8 @@
 </template>
 
 <script>
-import Navigation from "@/components/Navigation.vue";
-import Firebase from "firebase";
-import db from "./db.js";
+import Navigation from "./components/Navigation.vue";
+import db, { auth, serverTimestamp } from "./db.js";
 export default {
   name: "App",
   data() {
@@ -32,8 +31,7 @@ export default {
   },
   methods: {
     logout() {
-      Firebase.auth()
-        .signOut()
+      auth.signOut()
         .then(() => {
           this.user = null;
           this.$router.push("login");
@@ -45,7 +43,7 @@ export default {
         .collection("meetings")
         .add({
           name: payload,
-          createdAt: Firebase.firestore.FieldValue.serverTimestamp()
+          createdAt: serverTimestamp()
         });
     },
     deleteMeeting(payload) {
@@ -57,7 +55,7 @@ export default {
          db.collection("users").doc(payload.userID).collection("meetings").doc(payload.meetingID).collection("attendees").add({
            displayName: payload.displayName,
            email: payload.email,
-           createdAt: Firebase.firestore.FieldValue.serverTimestamp()
+           createdAt: serverTimestamp()
          }).then(() => this.$router.push("'/attendees/ + payload.userID + '/' + payload.meetingID"))
        } else {
          this.error = "No such meeting exists in record. Please try again."
@@ -66,7 +64,7 @@ export default {
     }
   },
   mounted() {
-    Firebase.auth().onAuthStateChanged(user => {
+    auth.onAuthStateChanged(user => {
       if (user) {
         this.user = user;
         db.collection("users")
@@ -92,6 +90,5 @@ export default {
 </script>
 
 <style lang="scss">
-$primary: red;
-@import "node_modules/bootstrap/scss/bootstrap";
+@use "bootstrap/scss/bootstrap" with ($primary: red);
 </style>

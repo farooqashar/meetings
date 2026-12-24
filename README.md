@@ -8,8 +8,10 @@
 ## Local 
 
 ### Project setup
+Use Node.js 22.13+ (22.x) or 24.x.
+
 ```
-npm install
+npm ci
 ```
 
 ### Compiles and hot-reloads for development
@@ -22,10 +24,12 @@ npm run serve
 npm run build
 ```
 
-### Lints and fixes files
+### Lints source files
 ```
 npm run lint
 ```
 
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+### Preview the production build locally
+```
+npm run preview
+```

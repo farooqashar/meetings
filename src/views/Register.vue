@@ -77,7 +77,7 @@
 </template>
 
 <script>
-import Firebase from "firebase";
+import { auth } from "../db.js";
 export default {
   data() {
     return {
@@ -96,8 +96,7 @@ export default {
         displayName: this.displayName
       };
       if (!this.error) {
-        Firebase.auth()
-          .createUserWithEmailAndPassword(info.email, info.password)
+        auth.createUserWithEmailAndPassword(info.email, info.password)
           .then(
             userCredentials => {
               return userCredentials.user
