@@ -1,4 +1,6 @@
-import firebase from "firebase";
+import firebase from "firebase/compat/app";
+import "firebase/compat/auth";
+import "firebase/compat/firestore";
 
 const firebaseConfig = {
     apiKey: "AIzaSyDglcbBXyIfcEAV6rYCwUQr0Ug9YpVbdHA",
@@ -11,4 +13,6 @@ const firebaseConfig = {
 
   // Initialize Firebase
   const firebaseApp = firebase.initializeApp(firebaseConfig);
+export const auth = firebaseApp.auth();
+export const serverTimestamp = firebase.firestore.FieldValue.serverTimestamp;
 export default firebaseApp.firestore();

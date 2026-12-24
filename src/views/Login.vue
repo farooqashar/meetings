@@ -48,7 +48,7 @@
 </template>
 
 <script>
-import Firebase from "firebase";
+import { auth } from "../db.js";
 export default {
   data() {
     return {
@@ -63,8 +63,7 @@ export default {
         email: this.email,
         password: this.password
       };
-      Firebase.auth()
-        .signInWithEmailAndPassword(info.email, info.password)
+      auth.signInWithEmailAndPassword(info.email, info.password)
         .then(
           () => {
             this.$router.push("meetings");
